@@ -14,8 +14,20 @@ A ``TimeSeries`` is a data structure that stores a set of values by dates, assoc
   - **list of values** relative to start date
   - **intSeries** - flag indicating whether values should be understood as doubles or integers
 
+In general, time series may also specify values by other kinds of times, but these are not considered here.
+
 ### Attributes and Aggregation
 When calculating with time series, there are additional semantic details about a dataset that become important. As one simple example, some can be added together, while for others this would be non-sensical. Some of the most important semantics:
 - Is the data **additive** across days (i.e. a count) or is it a **measurement**?
   - Additive values are averaged across all days, with missing days counted as 0, while measurements are only averaged across days where the measurement is present. Alternately, measurements might be "cleaned" by filling forward the latest value.
 - Does it express a **cumulative** value?
+
+Based on this knowledge, averages and totals can be computed (where applicable) across a variety of time horizons, and derivative calculations can also be made. Typical aggregations are:
+- Cumulative
+- Daily
+- Weekly (total or average)
+- Biweekly (total or average)
+- Monthly (total or average)
+- Yearly (total or average)
+
+Other time series can be calculated from a given time series, and these can be further aggregated as above.
